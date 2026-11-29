@@ -1,12 +1,19 @@
 from pygame import *
 
+player = image.load('dante.png')
+obstacle = "Enemy.png"
 #kelas induk untuk sprite
 class GameSprite(sprite.Sprite):
    #konstruktor kelas
-   def __init__(self, player_image, player_x, player_y, player_speed):
-       super().__init__()
+   def __init__(self, player_image, player_x, player_y, size_x, size_y, player_speed):
+       sprite.Sprite.__init__(self)
+       if isinstance(player_image, str):
+           loaded_image = image.load(player_image)
+       else:
+           loaded_image = player_image
+
        # setiap sprite harus menyimpan properti image - gambar
-       self.image = transform.scale(image.load(player_image), (40, 55))
+       self.image = transform.scale(image.load(player_image), (size_x, size_y))
        self.speed = player_speed
        # setiap sprite harus menyimpan properti rect - persegi panjang di mana sprite tersebut dituliskan
        self.rect = self.image.get_rect()
@@ -70,15 +77,15 @@ background = transform.scale(image.load("background2.png"), (win_width, win_heig
 
 
 #Karakter permainan:
-player = Player('dante.png', 5, win_height - 80, 4)
-monster = Enemy('Enemy.png', win_width - 80, 280, 2)
+player = Player('dante.png', 5, win_height - 80, 40,55, 4)
+monster = Enemy('Enemy.png', win_width - 80, 280, 40, 40 ,2)
 #monster1 = Enemy('cyborg.png', win_width - 620, 280 , 2)
-final = GameSprite('treasure.png', win_width - 120, win_height - 80, 0)
+final = GameSprite('treasure.png', win_width - 120, win_height - 80,50,50, 0)
 
 w1 = Wall(189, 39, 39, 20, 20 , 650, 10) #tembok paling kiri
 w2 = Wall(242, 240, 80, 20, 20 , 10, 400) #tembok paling atas
 w3 = Wall(189, 39, 39, 120, 120 , 10, 400)#tembok disebelah kanannya tembok paling kiri
-w4 = Wall(242, 240, 80, 120, 120 , 400, 10)#tembok ditengah
+w4 = Wall(242, 240, 80, 120, 120 , 330, 10)#tembok ditengah
 w5 = Wall(189, 39, 39, 450, 120 , 10, 300)#tembok disebelah kirinya tembok paling kanan
 w6 = Wall(242, 240, 80, 660, 20 , 10, 400)#tembok paling kanan
 
