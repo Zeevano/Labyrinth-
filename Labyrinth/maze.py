@@ -80,15 +80,17 @@ background = transform.scale(image.load("background2.png"), (win_width, win_heig
 player = Player('dante.png', 5, win_height - 80, 40,55, 4)
 monster = Enemy('Enemy.png', win_width - 80, 280, 40, 40 ,2)
 #monster1 = Enemy('cyborg.png', win_width - 620, 280 , 2)
-final = GameSprite('treasure.png', win_width - 120, win_height - 80,50,50, 0)
-
-w1 = Wall(189, 39, 39, 20, 20 , 650, 10) #tembok paling kiri
-w2 = Wall(242, 240, 80, 20, 20 , 10, 400) #tembok paling atas
-w3 = Wall(189, 39, 39, 120, 120 , 10, 400)#tembok disebelah kanannya tembok paling kiri
-w4 = Wall(242, 240, 80, 120, 120 , 330, 10)#tembok ditengah
+final = GameSprite('treasure.png', win_width - 120, win_height - 80,50,40, 0)
+#Wall(color1,color2,color3, wall_x, wall_y,wall_width ,wall_height)
+w1 = Wall(189, 39, 39, 20, 20 , 650, 10) #tembok paling atas
+w2 = Wall(242, 240, 80, 20, 20 , 10, 370) #tembok paling kiri
+w3 = Wall(189, 39, 39, 395, 240 , 10, 300)#tembok disebelah kanannya tembok paling kiri
+w4 = Wall(242, 240, 80, 120, 172 , 480, 10)#tembok ditengah
 w5 = Wall(189, 39, 39, 450, 120 , 10, 300)#tembok disebelah kirinya tembok paling kanan
-w6 = Wall(242, 240, 80, 660, 20 , 10, 400)#tembok paling kanan
-
+w6 = Wall(242, 240, 80, 690, 20 , 10, 400)#tembok paling kanan
+#additional walls
+w7 = Wall(255,255,255 ,20, 380, 260, 10)
+w8 = Wall(255,255,255, 120, 380, 10, 10)
 
 game = True
 finish = False
@@ -129,7 +131,9 @@ while game:
        w4.draw_wall()
        w5.draw_wall()
        w6.draw_wall()
-       walls = [w1, w2, w3, w4, w5, w6]
+       w7.draw_wall()
+       w8.draw_wall()
+       walls = [w1, w2, w3, w4, w5, w6, w7,w8]
        if sprite.collide_rect(player, monster) or any(sprite.collide_rect(player, wall) for wall in walls):
             finish = True
             window.blit(lose, (200, 200))
