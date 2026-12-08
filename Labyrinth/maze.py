@@ -77,21 +77,23 @@ background = transform.scale(image.load("background2.png"), (win_width, win_heig
 
 
 #Karakter permainan:
+#(player_image, player_x, player_y, size_x, size_y, player_speed)
 player = Player('dante.png', 5, win_height - 80, 40,55, 4)
 monster = Enemy('Enemy.png', win_width - 80, 280, 40, 40 ,2)
 #monster1 = Enemy('cyborg.png', win_width - 620, 280 , 2)
 final = GameSprite('treasure.png', win_width - 120, win_height - 80,50,40, 0)
 #Wall(color1,color2,color3, wall_x, wall_y,wall_width ,wall_height)
-w1 = Wall(189, 39, 39, 20, 20 , 650, 10) #tembok paling atas
-w2 = Wall(242, 240, 80, 20, 20 , 10, 370) #tembok paling kiri
-w3 = Wall(189, 39, 39, 395, 240 , 10, 300)#tembok disebelah kanannya tembok paling kiri
-w4 = Wall(242, 240, 80, 120, 172 , 480, 10)#tembok ditengah
-w5 = Wall(189, 39, 39, 450, 120 , 10, 300)#tembok disebelah kirinya tembok paling kanan
-w6 = Wall(242, 240, 80, 690, 20 , 10, 400)#tembok paling kanan
+w1 = Wall(189, 39, 39, 100, 5 , 590, 5) #tembok paling atas
+w2 = Wall(242, 240, 80, 5, 70 , 5, 310) #tembok paling kiri
+w3 = Wall(189, 39, 39, 395, 240 , 5, 300)#tembok disebelah kanannya tembok paling kiri
+w4 = Wall(242, 240, 80, 120, 172 , 480, 5)#tembok ditengah
+w5 = Wall(189, 39, 39, 450, 120 , 5, 300)#tembok disebelah kirinya tembok paling kanan
+w6 = Wall(242, 240, 80, 690, 5 , 5, 400)#tembok paling kanan
 #additional walls
-w7 = Wall(255,255,255 ,20, 380, 260, 10)
-w8 = Wall(255,255,255, 120, 380, 10, 10)
-
+w7 = Wall(255,255,255 ,5, 380, 280, 5)
+w8 = Wall(255,255,255, 120, 380, 10, 5)
+w9 = Wall(255,255,255, 100 ,5 , 5 , 60)
+w10 = Wall(255,255,255, 5, 70, 100, 5)
 game = True
 finish = False
 clock = time.Clock()
@@ -133,7 +135,9 @@ while game:
        w6.draw_wall()
        w7.draw_wall()
        w8.draw_wall()
-       walls = [w1, w2, w3, w4, w5, w6, w7,w8]
+       w9.draw_wall()
+       w10.draw_wall()
+       walls = [w1, w2, w3, w4, w5, w6, w7, w8, w9, w10]
        if sprite.collide_rect(player, monster) or any(sprite.collide_rect(player, wall) for wall in walls):
             finish = True
             window.blit(lose, (200, 200))
