@@ -78,6 +78,27 @@ class Wall(sprite.Sprite):
        window.blit(self.image, (self.rect.x, self.rect.y))
        #draw.rect(window, (self.color_1, self.color_2, self.color_3), (self.rect.x, self.rect.y, self.width, self.height))
 
+#RESTART GAME FUNCTION
+def restart_game():
+    global finish
+
+    # Posisi awal player
+    player.rect.x = 5
+    player.rect.y = win_height - 80
+
+    # Posisi awal monster
+    monster.rect.x = win_width - 80
+    monster.rect.y = 340
+    monster.direction = "left"
+
+    # Posisi awal monster 1
+    monster1.rect.x = win_width - 620
+    monster1.rect.y = 120
+    monster1.direction = "left"
+
+    finish = False
+
+
 
 #Adegan permainan:
 win_width = 700
@@ -138,7 +159,7 @@ font1 = font.Font(None, 70)
 font2 = font.Font(None, 20)
 win = font1.render('YOU WIN!', True, (255, 215, 0))
 lose = font1.render('YOU LOSE!', True, (180, 0, 0))
-
+text_restart = font2.render("Press R to Restart", True, (255, 255, 255))
 
 #musik
 mixer.init()
@@ -150,8 +171,14 @@ kick = mixer.Sound('kick.ogg')
 
 while game:
    for e in event.get():
-       if e.type == QUIT:
+        
+       
+        if e.type == QUIT:
            game = False
+    
+        if e.type == KEYDOWN:
+            if e.key == K_r and finish:
+                restart_game()
   
    if finish != True:
        window.blit(background,(0, 0))
@@ -163,6 +190,7 @@ while game:
        surface.blit(text1 ,Rect(0, 0, 10, 10))
        surface.set_alpha(100)
        window.blit(surface ,Rect(200, 200,200,200))
+
 
        player.update()
        monster.update()
@@ -206,10 +234,12 @@ while game:
        if sprite.collide_rect(player, monster) or sprite.collide_rect(player, monster1) or any(sprite.collide_rect(player, wall) for wall in walls):
             finish = True
             window.blit(lose, (200, 200))
+            window.blit(text_restart, (270, 320))
             kick.play()
        if sprite.collide_rect(player, final):
            finish = True
            window.blit(win, (200, 200))
+           window.blit(text_restart, (270, 320))
            money.play()
 
    display.update()
